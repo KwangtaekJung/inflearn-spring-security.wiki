@@ -1,4 +1,6 @@
-### 교육과정
+- https://docs.google.com/document/d/19DzeBekximHRXCaeN-UhFewrb9KTo65xj7Rrt9jO_Sk/edit
+- https://github.com/keesun/spring-security-basic
+## 교육과정
 
 48 강의
 8시간 4분
