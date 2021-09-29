@@ -4,7 +4,11 @@ https://docs.spring.io/spring-security/site/docs/5.1.5.RELEASE/reference/htmlsin
 
 - SecurityContextHolder
   - SecurityContext 제공, 기본적으로 ThreadLocal을 사용한다.
-    - ThreadLocal: 동일 thread에서 공유되는 저장소
+    - `public static final String MODE_THREADLOCAL = "MODE_THREADLOCAL"; -> THREAD_LOCAL"이 기본 전략임.`
+      - ThreadLocal: 동일 thread에서 공유되는 저장소
+    - 어떤 요청이 들어왔을 때 어떤 Thread에서 처리할지는 servlet container에서 정해진다.
+      - 애플리케이션 내부로 넘어와서는 대부분 1개의 Thread에서 처리하게 됨.
+      - async하게 thread pool을 사용하는 경우라면 여러 Thread에서 처리될 수도 있음.
 - SecuriyContext
   - Authentication 제공.
 
@@ -25,4 +29,5 @@ https://docs.spring.io/spring-security/site/docs/5.1.5.RELEASE/reference/htmlsin
   - 애플리케이션이 가지고 있는 유저 정보와 스프링 시큐리티가 사용하는 Authentication 객체 사이의 어댑터.
 - UserDetailsService
   - 유저 정보를 UserDetails 타입으로 가져오는 DAO (Data Access Object) 인터페이스.
-  - 구현은 마음대로! (우리는 스프링 데이터 JPA를 사용했습니다.)
+  - 유저 정보는 DB or InMemory 에 있을 수 있으며 구현은 마음대로! (우리는 스프링 데이터 JPA를 사용했습니다.)
+  - UserDetailsServic에서 인증을 수행하는 것은 아님. 인증은 AthhenticationManager에서 수행함.
