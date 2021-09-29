@@ -4,7 +4,7 @@ https://docs.spring.io/spring-security/site/docs/5.1.5.RELEASE/reference/htmlsin
 
 - SecurityContextHolder
   - SecurityContext 제공, 기본적으로 ThreadLocal을 사용한다.
-    - ThreadLocal: 한 thread에서 공유하는 저장소
+    - ThreadLocal: 동일 thread에서 공유되는 저장소
 - SecuriyContext
   - Authentication 제공.
 
