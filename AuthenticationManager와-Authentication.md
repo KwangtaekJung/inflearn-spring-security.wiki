@@ -1,5 +1,5 @@
 ### AuthenticationManager와 Authentication
-- SecurityContextHolder는 Authentication을 담고 있는 곳임.
+- SecurityContextHolder는 Authentication을 담고 있을 뿐이고 인증을 수행하지는 않는다.
 - 실제 스프링 시큐리티에서 인증(Authentication)은 AuthenticationManager가 한다.  
   - 구현체는 ProviderManager
 
