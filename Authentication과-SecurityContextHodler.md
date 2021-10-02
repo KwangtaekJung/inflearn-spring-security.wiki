@@ -11,12 +11,14 @@
   - SecurityContext를 HTTP session에 캐시(기본 전략)하여 여러 요청에서 Authentication을 공유하는 필터.
   - SecurityContextRepository를 교체하여 세션을 HTTP session이 아닌 다른 곳에 저장하는 것도 가능하다.
 
+***
+
 - 세션은 클라이언트 별로 서버에 저장되는 정보이다.
   - 세션을 어떻게 생성하고 이용하는지는 서버 구현 나름이다?? 
   - Spring Web MVC에서는 HttpSession을 주입해야 할 때, 내부적으로 Servlet Container에게 Session을 달라고 한다.
     - Session의 생성 자체는 Servlet Container가 한다.
     - 로그인 과정에서 전달된 인증된 User 정보를 session에 저장할 수 있다. 
-      -> 수작업으로 로그인 만들기인건가?? 스프링 시큐리티를 사용하면 편리하게 구현할 수 있게 되는 것인가??
+      -> 수작업으로 로그인 만들기?? 스프링 시큐리티를 사용하면 편리하게 구현할 수 있게 되는 것인가??
   - Spring Security에서는 언제 생성되고 어떻게 이용되는가???
     - Spring Security의 filter 중 어딘가에서 session을 만들고(Servlet Container에 생성 요청) ThreadLocal에 넣을 것 같음. 어디일까?
     - SecurityContext를 Http session에 캐시하는 형태로 이용한다.
