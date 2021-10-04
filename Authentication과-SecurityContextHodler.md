@@ -27,6 +27,27 @@
 ### 참고 사이트
 - [Http Session](https://medium.com/@kwangsoo/http-session-c8869ae182e6)
 - [[JAVA] ThreadLocal](https://velog.io/@skygl/ThreadLocal)
+  ```java
+  public class SessionThreadLocal {
+    private static final ThreadLocal<HttpSession> threadLocal;
+
+    static {
+        threadLocal = new ThreadLocal<>();
+    }
+
+    public static void set(HttpSession session) {
+        threadLocal.set(session);
+    }
+
+    public static void unset() {
+        threadLocal.remove();
+    }
+
+    public static HttpSession get() {
+        return threadLocal.get();
+    }
+  }
+  ```
 - [HttpSession은 "언제" 만들어질까?](https://soon-devblog.tistory.com/2)
 - [Authentication/Authorization 기능 구현(1) - interceptor vs spring security](https://soon-devblog.tistory.com/4?category=1026232)
   - 대부분의 웹 어플리케이션은 Authentication(인증)/Authorization(권한) 기능을 구현하고 있습니다. 
