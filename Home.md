@@ -98,6 +98,7 @@
 #### 섹션 3. 스프링 시큐리티 그밖에
 6 강의
 53 : 35
+- https://github.com/thymeleaf/thymeleaf-extras-springsecurity/blob/3.0-master/README.markdown
 - [[타임리프 스프링 시큐리티 확장팩]]
 07 : 17
 - [[sec 네임스페이스]]
