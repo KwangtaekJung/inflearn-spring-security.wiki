@@ -26,6 +26,7 @@
 ***
 ### 참고 사이트
 - [Http Session](https://medium.com/@kwangsoo/http-session-c8869ae182e6)
+  -  session이란 서버가 해당 서버(웹)로 접근(request)한 클라이언트(사용자)를 식별하는 방법
 - [[JAVA] ThreadLocal](https://velog.io/@skygl/ThreadLocal)
   ```java
   public class SessionThreadLocal {
