@@ -34,3 +34,6 @@
         http.sessionManagement()
                         .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED);
 ```
+
+#### 서비스를 제공하는 서버가 여러개 있고 서버 간에 세션을 공유해야 한다면 `Spring Session`을 사용하면 된다.
+ - 스프링 클러스터를 쉽게 다룰 수 있다.
