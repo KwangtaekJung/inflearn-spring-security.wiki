@@ -1,0 +1,68 @@
+### @AuthenticationPrincipal
+
+- https://docs.spring.io/spring-security/site/docs/5.1.5.RELEASE/reference/htmlsingle/#mvc-authentication-principal
+
+- 웹 MVC 핸들러 아규먼트로 Principal 객체를 받을 수 있다.
+  - java.security.Principal => 자바 자체에서 제공하는 Principal
+  - SecurityContextHolder안에 들어 있는 Principal을 사용하자.
+    - SecurityContextHolder의 Principal => UserDetails의 User => UserAccount의 User
+
+- 커스텀 유저 클래스 구현하기
+```java
+public class UserAccount extends User {
+
+    private Account account;
+
+    public UserAccount(Account account) {
+        super(account.getUsername(), account.getPassword(), List.of(new SimpleGrantedAuthority("ROLE_" + account.getRole())));
+        this.account = account;
+    }
+
+    public Account getAccount() {
+        return account;
+    }
+}
+```
+
+- AccountService 수정
+```java
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        Account account = accountRepository.findByUsername(username);
+        if (account == null) {
+            throw new UsernameNotFoundException(username);
+        }
+
+        return new UserAccount(account);
+    }
+```
+
+- @AuthenticationPrincipal 애노테이션 적용 예제 1
+  - UserDetailsService 구현체에서 리턴하는 객체를 매개변수로 받을 수 있다.
+  - 그 안에 들어있는 Account객체를 getter를 통해 참조할 수 있다.
+```java
+@AuthenticationPrincipal UserAccount userAccount
+```
+
+
+- @AuthenticationPrincipal 애노테이션 적용 예제 2
+  - 익명 Authentication인 경우 (“anonymousUser”)에는 null 아닌 경우에는 account 필드를 사용한다.
+  - Account를 바로 참조할 수 있다.
+```java
+@AuthenticationPrincipal(expression = "#this == 'anonymousUser' ? null : account") Account account
+```
+
+- @AuthenticationPrincipal 애노테이션 적용 예제 3
+  - @AP를 메타 애노테이션으로 사용하여 커스텀 애노테이션을 만들어 쓸 수 있다.
+```java
+@CurrentUser Account account
+```
+
+- @CurrentUser
+```java
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.PARAMETER)
+@AuthenticationPrincipal(expression = "#this == 'anonymousUser' ? null : account")
+public @interface CurrentUser {
+}
+```
